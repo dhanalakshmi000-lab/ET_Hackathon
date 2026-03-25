@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Money Mentor</title>
+<style>
+body{
+font-family:Arial;
+background:#f5f6fa;
+text-align:center;
+padding:40px;
+}
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+button{
+background:#6c5ce7;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+button:hover{
+background:#4834d4;
+}
+.result{
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>💰 Money Health Score</h2>
+
+<input type="number" id="income" placeholder="Monthly Income">
+<input type="number" id="expenses" placeholder="Monthly Expenses">
+<input type="number" id="savings" placeholder="Savings">
+<input type="number" id="debt" placeholder="Debt">
+<input type="number" id="investments" placeholder="Investments">
+
+<button onclick="calculateScore()">Check Score</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateScore(){
+let income = parseInt(document.getElementById("income").value) || 0;
+let expenses = parseInt(document.getElementById("expenses").value) || 0;
+let savings = parseInt(document.getElementById("savings").value) || 0;
+let debt = parseInt(document.getElementById("debt").value) || 0;
+let investments = parseInt(document.getElementById("investments").value) || 0;
+
+let score = 50;
+let suggestions = [];
+
+if(savings >= expenses * 3){
+score += 20;
+}else{
+suggestions.push("Build an emergency fund");
+}
+
+if(debt > income * 0.5){
+score -= 20;
+suggestions.push("Reduce your debt");
+}
+
+if(investments > 0){
+score += 20;
+}else{
+suggestions.push("Start investing (SIP)");
+}
+
+if(expenses < income){
+score += 10;
+}else{
+score -= 10;
+suggestions.push("Control your expenses");
+}
+
+score = Math.max(0, Math.min(100, score));
+
+let output = "<h3>Score: "+score+" / 100</h3>";
+
+if(suggestions.length > 0){
+output += "<h4>Suggestions:</h4><ul>";
+suggestions.forEach(s => {
+output += "<li>"+s+"</li>";
+});
+output += "</ul>";
+}else{
+output += "<p>Excellent financial health 🎉</p>";
+}
+
+document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
